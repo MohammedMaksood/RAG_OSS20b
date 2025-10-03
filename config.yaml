@@ -1,0 +1,54 @@
+app:
+  name: "Islamic RAG System"
+  version: "1.0.0"
+  description: "Production-ready RAG system for Islamic texts"
+
+qdrant:
+  collection:
+    name: "islamic_texts"
+    vector_size: 768
+    distance: "Cosine"
+
+retrieval:
+  default_top_k: 5
+  score_threshold: 0.7
+  metadata_filters:
+    - source_type
+    - book_name
+    - surah_number
+    - collection_name
+
+chunking:
+  default_chunk_size: 512
+  default_overlap: 50
+  min_chunk_size: 100
+  max_chunk_size: 1000
+
+  # Islamic text specific settings
+  ayah_boundary_markers: ["۝", "﴾", "﴿"]
+  hadith_boundary_keywords: ["حدثنا", "أخبرنا", "Narrated", "Reported"]
+
+  # Language detection patterns
+  arabic_pattern: "[\u0600-\u06FF]"
+  english_pattern: "[a-zA-Z]"
+
+prompts:
+  system_prompt_template: "islamic_assistant_v1"
+  max_context_length: 4096
+  citation_format:
+    quran: "[{surah_name} {chapter}:{verse}]"
+    hadith: "[{collection} - {book} - {number}]"
+    scholarly: "[{book_name}, p. {page}]"
+
+langchain:
+  enable_streaming: true
+  enable_caching: true
+  max_retries: 3
+  request_timeout: 60
+
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan> - <level>{message}</level>"
+  file: "logs/islamic_rag.log"
+  rotation: "10 MB"
+  retention: "30 days"
